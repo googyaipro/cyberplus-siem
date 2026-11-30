@@ -1,0 +1,47 @@
+name: CyberPulse SIEM CI
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Verify Python syntax
+        run: |
+          python -m compileall -q scripts/ tests/
+
+      - name: Run unit tests
+        run: |
+          python -m unittest discover -s tests -v
+
+      - name: Verify pfSense collector parser
+        run: |
+          python scripts/pfsense_collector.py --test
+
+      - name: Verify Shell scripts syntax
+        run: |
+          bash -n scripts/run_full_siem_pipeline.sh
+          bash -n scripts/start_admin_bot.sh
+
+      - name: Validate Docker Compose configuration
+        run: |
+          cp .env.example .env
+          docker compose config --quiet

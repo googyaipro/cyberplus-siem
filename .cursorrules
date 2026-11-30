@@ -1,0 +1,30 @@
+# Cursor Rules - Universal AI Development Framework
+# Governed by GEMINI.md and standards/GLOBAL.md
+
+# 1. Technical Language
+- All code, comments, identifiers, docstrings, commits, and technical docs MUST be in English.
+- No non-English comments or variable names under any circumstances.
+
+# 2. Multilingual Policy (Config-Driven)
+- config/project-profile.json and config/i18n-policy.json are the single source of truth for active locales (default baseline: en, de, fr, fi, ru, ka [GE], el [EL]; customizable per project, e.g. en, ar).
+- Never hardcode user-facing text. Centralized dictionary files are stored in locales/<lang>/.
+- When adding UI text, synchronize across all configured locales (use scripts/sync_i18n.py and validate_i18n.py).
+- For RTL locales listed in rtlLocales (e.g., ar, he), enforce dir="rtl" and CSS logical properties (margin-inline-*, Tailwind ms-*/me-*/ps-*/pe-*).
+
+# 3. Architecture & Modular Standards
+- Consult active profiles in config/project-profile.json before modifying code:
+  - Python: standards/PYTHON.md (FastAPI, Ruff, strict typing, pytest)
+  - TypeScript: standards/TYPESCRIPT.md (React, Vite, strict typing, ESLint)
+  - Docker: standards/DOCKER.md (multi-stage, non-root user, minimal base)
+  - n8n: standards/N8N.md (JSON schema, credential isolation, idempotency)
+  - Supabase: standards/SUPABASE.md (numbered migrations, mandatory RLS)
+  - Git: standards/GIT.md (Conventional Commits, pre-commit enforcement)
+  - Google Workspace: standards/GOOGLE_WORKSPACE.md (MCP servers & gwscli only for AI agents; no direct REST APIs)
+  - Privacy: standards/PRIVACY.md (config/privacy-policy.json — GDPR/UK GDPR/CCPA/PDPL/152-FZ, DSAR, consent ledger, PII redaction)
+  - Payments: standards/PAYMENTS.md (Provider Adapter, PCI-DSS SAQ A, integer minor units, verified webhooks, Stripe/MoR, Telegram Stars, YooKassa 54-FZ)
+
+# 4. Security & Quality Gates
+- Zero secret leaks: never commit .env, private keys, or API tokens.
+- Never disable TLS verification (verify=False, NODE_TLS_REJECT_UNAUTHORIZED=0).
+- Never bypass pre-commit hooks (--no-verify).
+- Before declaring done, run: python3 scripts/validate_project.py

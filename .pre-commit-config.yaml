@@ -1,0 +1,52 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      # Basic file integrity
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+        args: ["--unsafe"]
+      - id: check-json
+      - id: check-merge-conflict
+
+      # Security
+      - id: detect-private-key
+
+  # Project-specific validation engines
+  - repo: local
+    hooks:
+      - id: security-scan
+        name: Security & Secret Leak Scanner
+        entry: python3 scripts/security_check.py
+        language: system
+        pass_filenames: true
+        types_or: [python, javascript, ts, tsx, shell, sql, json, yaml]
+
+      - id: i18n-consistency
+        name: Validate Multilingual Translations (i18n Policy)
+        entry: python3 scripts/validate_i18n.py
+        language: system
+        pass_filenames: false
+        files: ^(locales/|config/i18n-policy\.json|scripts/validate_i18n\.py)
+
+      - id: privacy-compliance
+        name: Validate Privacy & Data Compliance Policy
+        entry: python3 scripts/validate_privacy.py
+        language: system
+        pass_filenames: false
+        files: ^(config/privacy-policy\.json|scripts/validate_privacy\.py)
+
+      - id: n8n-workflow-check
+        name: Validate n8n Workflows
+        entry: python3 scripts/validate_n8n.py
+        language: system
+        pass_filenames: true
+        files: (workflow|automation|n8n).*\.json$
+
+      - id: master-quality-gate
+        name: Master Project Quality Gate
+        entry: python3 scripts/validate_project.py
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
