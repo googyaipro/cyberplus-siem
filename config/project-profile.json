@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "project": "cyberpulse-siem",
+  "profiles": [
+    "python",
+    "docker"
+  ],
+  "localization": {
+    "enabled": true,
+    "default": "en",
+    "supported": [
+      "en",
+      "fi",
+      "ru",
+      "ka"
+    ],
+    "policyFile": "config/i18n-policy.json"
+  },
+  "privacy": {
+    "enabled": true,
+    "policyFile": "config/privacy-policy.json"
+  },
+  "quality": {
+    "pre_commit": true,
+    "tests_required": true,
+    "security_checks": true
+  }
+}

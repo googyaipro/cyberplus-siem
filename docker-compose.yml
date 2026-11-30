@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cyberpulse_pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-cyberpulse}
+      POSTGRES_USER: ${POSTGRES_USER:-siem}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./sql/init_siem_schema.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-siem} -d ${POSTGRES_DB:-cyberpulse}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - siem-net
+
+  soc_admin_bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: soc_admin_bot
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      - RUNNING_IN_DOCKER=true
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=${POSTGRES_DB:-cyberpulse}
+      - POSTGRES_USER=${POSTGRES_USER:-siem}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-changeme}
+      - PGPASSWORD=${POSTGRES_PASSWORD:-changeme}
+    volumes:
+      - ./reports:/app/reports
+      - ./scripts:/app/scripts:ro
+      - ./sql:/app/sql:ro
+      - ./locales:/app/locales:ro
+    networks:
+      - siem-net
+
+volumes:
+  pg_data:
+
+networks:
+  siem-net:
+    driver: bridge

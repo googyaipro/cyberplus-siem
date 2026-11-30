@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "defaultLocale": "en",
+  "supportedLocales": [
+    "en",
+    "fi",
+    "ru",
+    "ka"
+  ],
+  "uiDisplayCodes": {
+    "en": "EN",
+    "fi": "FI",
+    "ru": "RU",
+    "ka": "GE"
+  },
+  "rtlLocales": [],
+  "localesDir": "locales",
+  "fallbackLocale": "en",
+  "requireAllTranslationKeys": true,
+  "disallowEmptyStrings": true
+}

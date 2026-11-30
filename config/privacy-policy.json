@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "jurisdictions": [
+    "EU_GDPR",
+    "UK_GDPR",
+    "US_CCPA"
+  ],
+  "dataResidency": "EU",
+  "consentModel": "opt-in",
+  "honorsGlobalPrivacyControl": true,
+  "piiRedactionBeforeAI": true,
+  "dsarEndpointsRequired": true,
+  "dsarResponseMaxDays": 30,
+  "retentionDays": {
+    "chatHistory": 90,
+    "auditLogs": 365,
+    "softDeleteGracePeriod": 30
+  },
+  "dpoContact": "privacy@example.com"
+}
